@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="main.css">
+    <script src="main.js" type="module"></script>
+</head>
+<body>
+    <!--Comienza Navbar-->
+    <nav class="navbar navbar-expand-lg bg-secondary navbar-secondary">
+  <div class="container">
+    <a class="navbar-brand" href="#">Rinogram</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link logged-out" href="#" data-bs-toggle="modal" data-bs-target="#singin-modal">Singin</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link logged-out" href="#" data-bs-toggle="modal" data-bs-target="#singup-modal">Singup</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link logged-in" href="#" id="logout">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!--Termina Navbar-->
+    
+    <!-- Dashboard -->
+<div id="dashboard" class="container mt-5" style="display: none;">
+
+    <h2 id="welcome" class="mb-4"></h2>
+
+    <div class="card bg-dark text-white p-4">
+
+        <h4>Mis notas</h4>
+
+        <form id="task-form">
+
+            <input
+                type="text"
+                id="task"
+                class="form-control mb-3"
+                placeholder="Escribe una nota..."
+                required>
+
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+
+        </form>
+
+        <hr>
+
+        <ul id="tasks" class="list-group"></ul>
+
+    </div>
+
+</div>
+<!-- Fin Dashboard -->
+
+    <!--Inicia Modal Singin-->
+<div class="modal fade" id="singin-modal" tabindex="-1" aria-labelledby="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Inicio</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control mb-3" id="email" placeholder="correo" required>
+            <label for="password">Password:</label>
+            <input type="password" class="form-control mb-3" id="password" placeholder="*****">
+            <button type="submit" class="btn btn-primary">Registrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+    <!--Termina Modal Singin-->
+    <!--Inicia Modal Singup-->
+<div class="modal fade" id="singup-modal" tabindex="-1" aria-labelledby="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Iniciar sesion</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="login2-form">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control mb-3" id="login-email" placeholder="correo" required>
+            <label for="password">Password:</label>
+            <input type="password" class="form-control mb-3" id="login-password" placeholder="*****">
+          <button type="submit" class="btn w-100 mb-4 fw-bold" style="background-color: #c7a2c8; color: #000000; border: none; border-radius: 10px; transition: background-color 0.3s;">Iniciar sesión</button>
+      </form>
+          <button type="button" id="google-login" class="btn w-100 mb-3 fw-bold" style="background-color: #fdfaf3; color: #3c4043; border: 1px solid #dadce0; display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.simpleicons.org/google" alt="Google Logo" width="18" height="18" class="me-2">Iniciar con Google</button>
+        <button type="button" id="github-login" class="btn w-100 mb-4 fw-bold" style="background: linear-gradient(180deg, #e0e0e0 0%, #a8a8a8 100%); color: #000; border: 1px solid #777; display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.simpleicons.org/github/000000" alt="GitHub Logo" width="18" height="18" class="me-2">Iniciar con Github</button>
+        <button type="button" id="facebook-login" class="btn w-100 mb-4 fw-bold text-white" style="background-color: #1877f2; display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.simpleicons.org/facebook/white/white" alt="Facebook Logo" width="18" height="18" class="me-2">Iniciar con Facebook</button>
+        <button type="button" id="twitter-login" class="btn w-100 mb-4 fw-bold text-white" style="background-color: #000000; border: 1px solid #333; display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.simpleicons.org/x/white/white" alt="X Logo" width="18" height="18" class="me-2">Iniciar con X</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <!--Termina Modal Singup-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
